@@ -1,0 +1,2 @@
+import {NextStep} from "@/components/ui/Editorial";
+export function CtaBanner(){return <NextStep title="Tu historia empieza aquí." text="Entra a Roblox, aprende los fundamentos del roleplay y encuentra tu lugar en la comunidad. Si quieres colaborar con el equipo, explora las vías de candidatura." actions={[{label:"Cómo jugar",href:"/como-jugar"},{label:"Solicitudes",href:"/solicitudes",secondary:true},{label:"Comunidad",href:"/comunidad",secondary:true}]}/>}

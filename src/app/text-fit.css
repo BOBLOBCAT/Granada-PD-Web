@@ -1,0 +1,165 @@
+/* Phase 4.2 — responsive typography, loaded after the animation styles.
+   Measure large type against its own column, never against the entire viewport. */
+.ev-home-copy,.ev-hero-copy,.ev-world-copy,.ev-art-body,
+.sd-heading>div,.gp-next>div,.gp-section-head {
+  min-inline-size:0;
+}
+.ev-home-copy,.ev-hero-copy,.ev-world-copy,.ev-art-body,.sd-heading>div {
+  container-type:inline-size;
+}
+.ev-home-copy h1 {
+  font-size:clamp(2rem,6.6vw,8.5rem);
+  font-size:min(9rem,19.5cqi);
+  line-height:.98;
+  letter-spacing:-.075em;
+  max-inline-size:100%;
+  overflow-wrap:anywhere;
+  hyphens:none;
+  clip-path:none;
+}
+.ev-home-copy h1>span {line-height:.96}
+.ev-hero h1 {
+  font-size:clamp(2rem,5vw,6.5rem);
+  font-size:clamp(1.75rem,13cqi,6.5rem);
+  line-height:1.04;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+.ev-hero:is(.ev-hero--document,.ev-hero--article,.ev-hero--guide) h1 {
+  font-size:clamp(1.75rem,9cqi,4.7rem);
+  line-height:1.06;
+}
+.ev-world-copy h2 {
+  font-size:clamp(1.8rem,12.5cqi,5.5rem);
+  line-height:1.04;
+}
+.sd-heading {grid-template-columns:minmax(0,1.55fr) minmax(0,.65fr)}
+.sd-heading h2 {
+  font-size:clamp(2rem,11.5cqi,7.8rem);
+  line-height:1.04;
+}
+.ev-news-type {
+  font-size:clamp(1.65rem,17cqi,6rem);
+  line-height:1.04;
+}
+.ev-version {font-size:clamp(1.4rem,12cqi,4rem);line-height:1.08}
+.ev-big-number {font-size:clamp(2.5rem,23cqi,8rem);line-height:1}
+.ev-reading-mark {font-size:clamp(1.3rem,11cqi,3rem);line-height:1.12}
+
+/* Allow long words, labels and actions to wrap instead of escaping their panels. */
+#main-content :is(h1,h2,h3,h4,p,li,summary,a,button,label,strong,small,code),
+.gp-footer :is(h2,p,a),.gp-mobile a {
+  overflow-wrap:anywhere;
+}
+#main-content :is(h1,h2,h3,h4,p) {min-inline-size:0}
+.gp-button,.gp-index a,.ev-world-map nav a,.cj-action {
+  min-inline-size:0;
+  max-inline-size:100%;
+  white-space:normal;
+}
+.gp-button span,.cj-action span {flex-shrink:0}
+.gp-card-top,.ev-header,.ev-footer,.ev-home-top,.ev-home-bottom,
+.ev-dispatch-bottom,.ev-news-label,.ev-status-title,.ev-terminal-title,
+.sd-monitor-head,.sd-monitor-footer {
+  flex-wrap:wrap;
+}
+.ev-header>span,.ev-footer>span,.ev-home-top>span,.ev-home-bottom>span,
+.ev-news-label>span,.ev-id-card>div,.ev-status-title>span {
+  min-inline-size:0;
+  max-inline-size:100%;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.ev-id-symbol{flex-shrink:0}
+.ev-art,.ev-dispatch,.ev-world-map,.gp-card,.sd-monitor{min-inline-size:0}
+.ev-network span,.ev-network b {max-inline-size:46%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+
+/* The cinematic layers stay absolute; the readable UI gets its own grid rows.
+   No ellipses or zero-size chapter labels, including on mobile. */
+.cj-stage {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  gap:clamp(7px,1.5vh,18px);
+  padding:clamp(72px,10vh,100px) clamp(18px,5vw,76px) clamp(16px,4vh,45px);
+}
+.cj-header,.cj-footer,.cj-chapters,.cj-chapter-area {
+  position:relative;
+  inset:auto;
+  min-inline-size:0;
+  min-block-size:0;
+}
+.cj-header,.cj-footer {flex-wrap:wrap}
+.cj-header>span,.cj-controls {min-inline-size:0;white-space:normal;overflow-wrap:anywhere}
+.cj-chapter-area {display:grid;grid-template-rows:minmax(0,1fr);align-items:center}
+.cj-copy,.cj-copy.is-current {
+  grid-area:1/1;
+  position:relative;
+  inset:auto;
+  width:min(100%,520px,48vw);
+  max-block-size:100%;
+  min-inline-size:0;
+  min-block-size:0;
+  padding:5px 3px 8px;
+  transform:translateY(12px);
+  overflow:auto;
+  scrollbar-width:thin;
+}
+.cj-copy.is-current {transform:none}
+.cj-copy--left {justify-self:start}
+.cj-copy--right {justify-self:end}
+.cj-copy h2 {font-size:clamp(1.7rem,min(5.2vw,9vh),6.3rem);line-height:1.05}
+.cj-copy h2 span {overflow-wrap:anywhere}
+.cj-copy p {margin-bottom:clamp(10px,2vh,28px)}
+.cj-eyebrow {overflow-wrap:anywhere}
+.cj-eyebrow>span {flex-shrink:0}
+.cj-chapters {align-items:stretch}
+.cj-chapters button b {
+  font-size:12px;
+  line-height:1.25;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  overflow-wrap:anywhere;
+}
+.cj-controls {flex-wrap:wrap}
+.cj-footer .cj-progress {min-inline-size:20px}
+
+@media(max-width:850px) {
+  .sd-heading {grid-template-columns:minmax(0,1fr)}
+  .cj-copy,.cj-copy.is-current {width:min(100%,58vw,430px)}
+  .cj-copy h2 {font-size:clamp(1.65rem,min(6vw,8vh),4.5rem)}
+}
+@media(max-width:800px) {
+  /* Scene-specific desktop selectors previously won over the mobile rule. */
+  .ev-hero.ev-hero--city .gp-hero-layout,
+  .ev-hero.ev-hero--briefing .gp-hero-layout,
+  .ev-hero.ev-hero--protocol .gp-hero-layout,
+  .ev-hero.ev-hero--community .gp-hero-layout,
+  .ev-hero.ev-hero--bulletin .gp-hero-layout,
+  .ev-hero.ev-hero--document .gp-hero-layout,
+  .ev-hero.ev-hero--article .gp-hero-layout,
+  .ev-hero.ev-hero--guide .gp-hero-layout {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ev-home-grid,.ev-world-grid,.ev-hero .gp-hero-layout {grid-template-columns:minmax(0,1fr)}
+  .ev-home-copy {width:100%}
+}
+@media(max-width:580px) {
+  .cj-stage {padding-inline:18px}
+  .cj-chapter-area {align-items:end}
+  .cj-copy,.cj-copy.is-current {width:min(100%,420px);justify-self:start;text-align:left}
+  .cj-copy h2 {font-size:clamp(1.55rem,min(8vw,7.5vh),3.8rem)}
+  .cj-chapters {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cj-chapters button {padding:5px 4px}
+  .cj-chapters button b {font-size:10px}
+  .cj-chapters button span {margin-bottom:2px}
+  .ev-id-card {flex-wrap:wrap}
+  .ev-home-copy h1 {margin-block:20px 24px}
+}
+@media(max-width:350px) {
+  .gp-nav-inner {gap:6px;padding-inline:8px}
+  .gp-nav .gp-brand {gap:5px;white-space:normal;min-inline-size:0}
+  .gp-nav .gp-brand span {overflow-wrap:anywhere}
+  .gp-nav-cta {white-space:normal;text-align:center;min-inline-size:0}
+  .gp-menu-toggle {flex-shrink:0}
+}
